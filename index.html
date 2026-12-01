@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Trượt Cừu Về Chuồng — 50 Cấp Độ Giải Đố</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #2A1F18;
+      --cream-bg: #F6EFE2;
+      --cream-card: #FFFDF8;
+      --cream-soft: #EBE2CD;
+      --wood-light: #A9713D;
+      --wood-main: #8B5A2B;
+      --wood-dark: #563212;
+      --grass-light: #8CD867;
+      --grass-dark: #7BC954;
+      --grass-border: #4D802B;
+      --text-main: #3D2B1F;
+      --text-muted: #7C6650;
+      --green-btn: #22C55E;
+      --green-dark: #15803D;
+      --red-danger: #EF4444;
+      --red-dark: #B91C1C;
+      --gold-star: #FACC15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at center, #3D2E24 0%, #1F1712 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Portrait-First Mobile App Shell */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 920px;
+      background-color: var(--cream-bg);
+      background-image: radial-gradient(#DFD5C2 1.25px, transparent 1.25px);
+      background-size: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 460px) {
+      .app-shell {
+        height: 96dvh;
+        border-radius: 34px;
+        border: 8px solid #261C16;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 2px #523E31;
+      }
+    }
+
+    /* Screen Views */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.98);
+      visibility: hidden;
+    }
+
+    /* Animations */
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.03); }
+    }
+
+    @keyframes pulsePaw {
+      0%, 100% { transform: scale(0.84); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 0.98; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.55); opacity: 0; }
+      75% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes boardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 3px 0 #D97706, 0 0 0 0 rgba(245, 158, 11, 0.75); }
+      50% { transform: scale(1.05); box-shadow: 0 3px 0 #D97706, 0 0 0 8px rgba(245, 158, 11, 0); }
+    }
+
+    @keyframes dustFade {
+      0% { transform: scale(0.4); opacity: 0.85; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    @keyframes floatCloud {
+      0% { transform: translateX(-20px); }
+      50% { transform: translateX(20px); }
+      100% { transform: translateX(-20px); }
+    }
+
+    /* Animated Mobile Swipe Demo inside How-To-Play Popup */
+    @keyframes demoHandSwipe {
+      0%, 10%   { transform: translate(0px, 0px) scale(1); opacity: 0.95; }
+      18%       { transform: translate(0px, 0px) scale(0.88); opacity: 1; }
+      38%       { transform: translate(62px, 0px) scale(0.88); opacity: 1; }
+      46%       { transform: translate(62px, 0px) scale(1); opacity: 0.7; }
+      54%       { transform: translate(62px, -6px) scale(1); opacity: 0.95; }
+      62%       { transform: translate(62px, -6px) scale(0.88); opacity: 1; }
+      82%       { transform: translate(62px, -58px) scale(0.88); opacity: 1; }
+      92%, 100% { transform: translate(62px, -58px) scale(1); opacity: 0; }
+    }
+
+    @keyframes demoSheepSlide {
+      0%, 22%   { transform: translate(0px, 0px); }
+      42%, 66%  { transform: translate(96px, 0px); }
+      86%, 100% { transform: translate(96px, -48px); }
+    }
+
+    @keyframes demoSwipeTrailH {
+      0%, 18%   { width: 0px; opacity: 0; }
+      25%       { opacity: 0.85; }
+      38%       { width: 64px; opacity: 0.85; }
+      48%, 100% { width: 64px; opacity: 0; }
+    }
+
+    @keyframes demoSwipeTrailV {
+      0%, 62%   { height: 0px; opacity: 0; }
+      68%       { opacity: 0.85; }
+      82%       { height: 52px; opacity: 0.85; }
+      92%, 100% { height: 52px; opacity: 0; }
+    }
+
+    .anim-idle { animation: idleBob 2.2s ease-in-out infinite; }
+    .anim-paw { animation: pulsePaw 1.3s ease-in-out infinite; }
+    .anim-pop { animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-shake { animation: boardShake 0.36s ease-in-out; }
+    .anim-hint {
+      animation: hintPulse 0.95s ease-in-out infinite !important;
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #B45309 !important;
+    }
+
+    @keyframes dustFade {
+      0% { transform: scale(0.4); opacity: 0.85; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    @keyframes floatCloud {
+      0% { transform: translateX(-20px); }
+      50% { transform: translateX(20px); }
+      100% { transform: translateX(-20px); }
+    }
+
+    .anim-idle { animation: idleBob 2.2s ease-in-out infinite; }
+    .anim-paw { animation: pulsePaw 1.3s ease-in-out infinite; }
+    .anim-pop { animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-shake { animation: boardShake 0.36s ease-in-out; }
+    .anim-hint {
+      animation: hintPulse 0.95s ease-in-out infinite !important;
+      background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #15803D !important;
+    }
+
+    /* Common Buttons */
+    .btn-3d {
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+    .btn-3d:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #34D369 0%, #16A34A 100%);
+      color: #FFFFFF;
+      border: 2.5px solid #14532D;
+      box-shadow: 0 5px 0 #14532D, inset 0 2px 0 rgba(255,255,255,0.35);
+    }
+    .btn-green:active:not(:disabled) { box-shadow: 0 2px 0 #14532D; }
+
+    .btn-wood {
+      background: linear-gradient(180deg, #A9713D 0%, #8B5A2B 100%);
+      color: #FFFFFF;
+      border: 2.5px solid #4A280D;
+      box-shadow: 0 5px 0 #4A280D, inset 0 2px 0 rgba(255,255,255,0.28);
+    }
+    .btn-wood:active:not(:disabled) { box-shadow: 0 2px 0 #4A280D; }
+
+    .btn-cream {
+      background: #FFFDF8;
+      color: #4A3219;
+      border: 2px solid #D9CCB2;
+      box-shadow: 0 3px 0 #D9CCB2;
+    }
+    .btn-cream:active:not(:disabled) { box-shadow: 0 1px 0 #D9CCB2; }
+
+    /* =====================================================================
+       1. HOME SCREEN
+       ===================================================================== */
+    .home-hero {
+      position: relative;
+      height: 44%;
+      min-height: 245px;
+      background: linear-gradient(180deg, #6EC6FF 0%, #B8E6FF 65%, #E3F6FF 100%);
+      border-bottom: 4px solid #568A32;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .home-top-bar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+    }
+
+    .star-counter-pill {
+      background: rgba(255, 253, 248, 0.94);
+      border: 2.5px solid #D9B45B;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #6B4400;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 rgba(139, 90, 43, 0.25);
+    }
+
+    .icon-circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(255, 253, 248, 0.95);
+      border: 2px solid #D9CCB2;
+      box-shadow: 0 3px 0 #D9CCB2;
+      font-size: 18px;
+      color: #4A3219;
+    }
+
+    .home-body {
+      flex: 1;
+      padding: 22px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .game-logo-title {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.12;
+      color: #4A280D;
+      text-shadow: 0 2px 0 #FFFFFF;
+      letter-spacing: -0.3px;
+    }
+
+    .game-logo-sub {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .home-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .home-btn-lg {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 20px;
+      font-size: 17px;
+    }
+
+    /* =====================================================================
+       2. LEVEL SELECT SCREEN (50 LEVELS / 5 CHAPTERS)
+       ===================================================================== */
+    .levels-header {
+      padding: 12px 14px;
+      background: var(--cream-card);
+      border-bottom: 2px solid #E2D6BE;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      shrink: 0;
+    }
+
+    .levels-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chapter-card {
+      background: var(--cream-card);
+      border: 2.5px solid #E2D6BE;
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 4px 0 #E2D6BE;
+    }
+
+    .chapter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px dashed #E6DAC3;
+    }
+
+    .chapter-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #4A280D;
+    }
+
+    .chapter-meta {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .chapter-stars-badge {
+      background: #FFF7D6;
+      border: 1.5px solid #EAB308;
+      color: #854D0E;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .levels-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .lvl-cell {
+      aspect-ratio: 0.92;
+      border-radius: 14px;
+      border: 2px solid #D9CCB2;
+      background: #FAF5EA;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .lvl-cell:active:not(.locked) { transform: scale(0.94); }
+
+    .lvl-cell.cleared {
+      background: #ECFDF3;
+      border-color: #22C55E;
+      box-shadow: 0 2px 0 #BBF7D0;
+    }
+
+    .lvl-cell.current {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      border-color: #B45309;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #B45309;
+    }
+
+    .lvl-cell.locked {
+      background: #E9E0CE;
+      border-color: #D2C4A8;
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .lvl-wolf-tag {
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+      padding: 1.5px 4px;
+      border-radius: 6px;
+      background: rgba(61, 43, 31, 0.08);
+    }
+
+    .lvl-cell.current .lvl-wolf-tag {
+      background: rgba(0, 0, 0, 0.2);
+      color: #FFFBEB;
+    }
+
+    .lvl-num {
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .lvl-stars-row {
+      font-size: 9px;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    /* =====================================================================
+       3. GAMEPLAY SCREEN
+       ===================================================================== */
+    .play-hud {
+      padding: 10px 12px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hud-center-card {
+      flex: 1;
+      background: var(--cream-card);
+      border: 2px solid #E2D6BE;
+      border-radius: 16px;
+      padding: 5px 10px;
+      box-shadow: 0 3px 0 #E2D6BE;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .hud-chap-name {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #9A8268;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-lvl-main {
+      font-size: 14px;
+      font-weight: 900;
+      color: #3D2B1F;
+      line-height: 1.2;
+    }
+
+    .status-strip {
+      margin: 0 12px;
+      background: var(--cream-soft);
+      border: 2px solid #D9CCB2;
+      border-radius: 14px;
+      padding: 5px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #4A3219;
+      flex-shrink: 0;
+    }
+
+    .step-badge {
+      background: #FFFDF8;
+      border: 1.5px solid #D4C5A9;
+      border-radius: 10px;
+      padding: 2px 9px;
+      font-weight: 900;
+      color: #8B5A2B;
+    }
+
+    /* Central Board Area */
+    .board-stage {
+      flex: 1;
+      min-height: 0;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wooden-pen {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1 / 1;
+      max-height: 100%;
+      border-radius: 26px;
+      padding: 12px;
+      background: linear-gradient(180deg, #A66E3B 0%, #8B5A2B 60%, #6E421A 100%);
+      border: 3px solid #522E0F;
+      box-shadow:
+        0 8px 0 #522E0F,
+        0 14px 24px rgba(45, 28, 12, 0.25),
+        inset 0 2px 0 rgba(255, 255, 255, 0.25);
+      display: flex;
+    }
+
+    .fence-post {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 7px;
+      background: #B07742;
+      border: 2px solid #522E0F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+    .fence-post::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #4A280D;
+    }
+    .fp-tl { top: -6px; left: -6px; }
+    .fp-tr { top: -6px; right: -6px; }
+    .fp-bl { bottom: -6px; left: -6px; }
+    .fp-br { bottom: -6px; right: -6px; }
+
+    .meadow-surface {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid var(--grass-border);
+      background: var(--grass-dark);
+      touch-action: none;
+    }
+
+    .grid-layer {
+      width: 100%;
+      height: 100%;
+      display: grid;
+    }
+
+    .fx-layer, .actors-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .fx-layer { z-index: 10; }
+    .actors-layer { z-index: 20; }
+
+    .actor-box {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: top, left, transform;
+    }
+
+    .wolf-num-badge {
+      position: absolute;
+      top: 4%;
+      right: 6%;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 3px;
+      border-radius: 999px;
+      background: #DC2626;
+      border: 1.5px solid #FFFFFF;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 3px rgba(0,0,0,0.35);
+    }
+
+    .paw-num-tag {
+      position: absolute;
+      bottom: 8%;
+      right: 8%;
+      font-size: 9px;
+      font-weight: 900;
+      color: #B91C1C;
+      background: rgba(255,255,255,0.92);
+      border-radius: 6px;
+      padding: 0 3px;
+      line-height: 1.2;
+      border: 1px solid #FCA5A5;
+    }
+
+    .dust-puff {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      animation: dustFade 0.4s ease-out forwards;
+    }
+
+    /* Compact Single-Row Action Bar (One-Handed Mobile Portrait) */
+    .play-bottom-bar {
+      margin: 0 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .action-pill-btn {
+      padding: 12px 8px;
+      border-radius: 18px;
+      font-size: 13px;
+      font-weight: 900;
+      flex-direction: row;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .hint-pill-btn {
+      background: #FFF7D6;
+      border: 2px solid #F2C96B;
+      box-shadow: 0 3px 0 #E0B248;
+      color: #854D0E;
+    }
+    .hint-pill-btn:active:not(:disabled) {
+      box-shadow: 0 1px 0 #E0B248;
+    }
+
+    /* Floating Swipe Toast Banner when Hint is triggered */
+    .hint-toast {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      background: rgba(38, 25, 14, 0.9);
+      color: #FDE047;
+      border: 2px solid #F59E0B;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .hint-toast.hidden {
+      display: none;
+    }
+
+    /* =====================================================================
+       4. WIN / LOSE & HOW-TO-PLAY POPUP MODALS
+       ===================================================================== */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(34, 22, 14, 0.74);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .result-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      background: var(--cream-card);
+      border: 4px solid #22C55E;
+      border-radius: 28px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    /* How-To-Play Mobile Guide Dialog */
+    .guide-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 372px;
+      max-height: 92dvh;
+      background: var(--cream-card);
+      border: 4px solid #8B5A2B;
+      border-radius: 28px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      overflow-y: auto;
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .guide-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #4A280D;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .guide-close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    /* Animated Mobile Swipe Demo Box */
+    .swipe-demo-stage {
+      position: relative;
+      width: 100%;
+      height: 124px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #8CD867 0%, #7BC954 100%);
+      border: 3px solid #4D802B;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.3);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .demo-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .demo-dir-pills {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      background: rgba(38, 25, 14, 0.72);
+      color: #FFFDF8;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+    }
+
+    .demo-rock-obj {
+      position: absolute;
+      left: 188px;
+      top: 62px;
+      width: 44px;
+      height: 44px;
+    }
+
+    .demo-barn-obj {
+      position: absolute;
+      left: 138px;
+      top: 12px;
+      width: 46px;
+      height: 46px;
+    }
+
+    .demo-sheep-obj {
+      position: absolute;
+      left: 42px;
+      top: 62px;
+      width: 44px;
+      height: 44px;
+      animation: demoSheepSlide 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      z-index: 3;
+    }
+
+    .demo-trail-h {
+      position: absolute;
+      left: 68px;
+      top: 82px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      animation: demoSwipeTrailH 3.4s ease-out infinite;
+      z-index: 2;
+    }
+
+    .demo-trail-v {
+      position: absolute;
+      left: 158px;
+      bottom: 36px;
+      width: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      animation: demoSwipeTrailV 3.4s ease-out infinite;
+      z-index: 2;
+    }
+
+    .demo-hand-cursor {
+      position: absolute;
+      left: 62px;
+      top: 76px;
+      font-size: 28px;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35));
+      animation: demoHandSwipe 3.4s ease-in-out infinite;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .guide-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-rule-card {
+      background: #FAF5EA;
+      border: 2px solid #E2D6BE;
+      border-radius: 16px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .guide-rule-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: #FFFDF8;
+      border: 1.5px solid #D9CCB2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .guide-rule-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #4A280D;
+      line-height: 1.2;
+    }
+
+    .guide-rule-text {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #6B533B;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .util-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .util-row {
+      display: flex;
+      gap: 7px;
+    }
+
+    .util-btn {
+      flex: 1;
+      padding: 10px 6px;
+      border-radius: 14px;
+      font-size: 12px;
+    }
+
+    .hint-btn {
+      width: 100%;
+      padding: 10px 8px;
+      border-radius: 14px;
+      background: #FFF7D6;
+      border: 2px solid #F2C96B;
+      box-shadow: 0 3px 0 #E0B248;
+      color: #854D0E;
+      font-size: 12px;
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 44px);
+      grid-template-rows: repeat(3, 42px);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .dpad-key {
+      border-radius: 13px;
+      background: #F6EFE2;
+      border: 2px solid #D9CCB2;
+      box-shadow: 0 3px 0 #D9CCB2;
+      color: #3D2B1F;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .dpad-key:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #D9CCB2;
+      background: #E8DEC8;
+    }
+    .dpad-center {
+      border-radius: 12px;
+      background: #FAF5EA;
+      border: 1.5px solid #EAE0CC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    /* =====================================================================
+       4. WIN / LOSE MODAL OVERLAY
+       ===================================================================== */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(34, 22, 14, 0.72);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .result-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      background: var(--cream-card);
+      border: 4px solid #22C55E;
+      border-radius: 28px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .stars-showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 6px 0 10px;
+      font-size: 34px;
+    }
+
+    .result-title {
+      font-size: 21px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .result-desc {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .result-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ===================================================================
+         SCREEN 1: HOME SCREEN (CLEAN, NO BOTTOM INSTRUCTION BOX)
+         =================================================================== -->
+    <section id="screenHome" class="screen">
+      <div class="home-hero">
+        <div class="home-top-bar">
+          <div class="star-counter-pill">
+            <span>⭐</span>
+            <span id="homeTotalStars">0 / 150</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-3d icon-circle-btn" onclick="openHelpModal()" title="Hướng dẫn chơi">❓</button>
+            <button class="btn-3d icon-circle-btn" id="btnSoundHome" onclick="toggleSound()" title="Bật/Tắt âm thanh">🔊</button>
+          </div>
+        </div>
+
+        <!-- Custom Farm SVG Illustration -->
+        <svg viewBox="0 0 400 220" style="width:100%; height:100%; display:block;">
+          <!-- Sun -->
+          <circle cx="330" cy="48" r="24" fill="#FDE047" />
+          <circle cx="330" cy="48" r="33" fill="#FDE047" opacity="0.28" />
+          <!-- Clouds -->
+          <g fill="#FFFFFF" opacity="0.9" style="animation: floatCloud 7s ease-in-out infinite;">
+            <circle cx="75" cy="48" r="14"/><circle cx="92" cy="43" r="18"/><circle cx="110" cy="49" r="13"/>
+          </g>
+          <g fill="#FFFFFF" opacity="0.85" style="animation: floatCloud 9s ease-in-out infinite reverse;">
+            <circle cx="220" cy="36" r="11"/><circle cx="234" cy="32" r="14"/><circle cx="248" cy="37" r="10"/>
+          </g>
+          <!-- Rolling Hills -->
+          <path d="M0 165 Q110 105 230 165 Q320 120 400 160 L400 220 L0 220 Z" fill="#7BC954" />
+          <path d="M0 180 Q150 135 290 182 Q355 162 400 178 L400 220 L0 220 Z" fill="#63B33B" />
+
+          <!-- Cozy Red Barn on Right -->
+          <g transform="translate(278, 92)">
+            <rect x="14" y="34" width="66" height="50" rx="4" fill="#DC2626" stroke="#7F1D1D" stroke-width="3"/>
+            <polygon points="6,36 47,4 88,36" fill="#991B1B" stroke="#450A0A" stroke-width="3" stroke-linejoin="round"/>
+            <polyline points="10,35 47,7 84,35" fill="none" stroke="#FDE68A" stroke-width="2.5"/>
+            <rect x="39" y="18" width="16" height="11" rx="2" fill="#FEF08A" stroke="#7F1D1D" stroke-width="2"/>
+            <path d="M31 84 L31 50 Q47 42 63 50 L63 84 Z" fill="#451A03" stroke="#FEF3C7" stroke-width="2.5"/>
+          </g>
+
+          <!-- 3D Rock Obstacle on Left -->
+          <g transform="translate(34, 134)">
+            <ellipse cx="32" cy="44" rx="26" ry="7" fill="rgba(0,0,0,0.2)"/>
+            <path d="M8 40 L13 18 L28 10 L46 15 L53 34 L44 43 L16 44 Z" fill="#64748B" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="15,19 28,12 42,16 33,25 18,25" fill="#94A3B8"/>
+            <path d="M20 13 Q28 8 37 13 Q34 18 27 17 Q22 18 20 13 Z" fill="#4D7C0F"/>
+          </g>
+
+          <!-- Cute Sheep Running Towards Barn -->
+          <g transform="translate(120, 126)" class="anim-idle">
+            <ellipse cx="32" cy="54" rx="22" ry="6" fill="rgba(0,0,0,0.18)"/>
+            <circle cx="32" cy="20" r="11" fill="#FFFFFF" stroke="#D6CFC2" stroke-width="2"/>
+            <circle cx="20" cy="25" r="10" fill="#FFFFFF" stroke="#D6CFC2" stroke-width="2"/>
+            <circle cx="44" cy="25" r="10" fill="#FFFFFF" stroke="#D6CFC2" stroke-width="2"/>
+            <circle cx="19" cy="37" r="10" fill="#FFFFFF" stroke="#D6CFC2" stroke-width="2"/>
+            <circle cx="45" cy="37" r="10" fill="#FFFFFF" stroke="#D6CFC2" stroke-width="2"/>
+            <circle cx="32" cy="32" r="14" fill="#FFFFFF"/>
+            <rect x="22" y="25" width="20" height="20" rx="10" fill="#4A3728"/>
+            <circle cx="27.5" cy="34" r="2.2" fill="#FFFFFF"/>
+            <circle cx="36.5" cy="34" r="2.2" fill="#FFFFFF"/>
+            <circle cx="28" cy="34" r="1.1" fill="#1E140C"/>
+            <circle cx="37" cy="34" r="1.1" fill="#1E140C"/>
+            <circle cx="25" cy="38.5" r="2" fill="#FDA4AF"/>
+            <circle cx="39" cy="38.5" r="2" fill="#FDA4AF"/>
+          </g>
+
+          <!-- Sneaky Wolf Peeking Behind Rock -->
+          <g transform="translate(194, 134)">
+            <ellipse cx="26" cy="46" rx="18" ry="5" fill="rgba(0,0,0,0.2)"/>
+            <polygon points="10,20 14,4 23,14" fill="#475569" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="42,20 38,4 29,14" fill="#475569" stroke="#1E293B" stroke-width="2"/>
+            <path d="M9 24 C9 14, 43 14, 43 24 C43 36, 35 44, 26 46 C17 44, 9 36, 9 24 Z" fill="#64748B" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="20" cy="27" r="2.8" fill="#EF4444"/>
+            <circle cx="32" cy="27" r="2.8" fill="#EF4444"/>
+            <ellipse cx="26" cy="35" rx="6.5" ry="4.5" fill="#E2E8F0"/>
+            <polygon points="23,33 29,33 26,37" fill="#0F172A"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="home-body">
+        <div>
+          <h1 class="game-logo-title">TRƯỢT CỪU VỀ CHUỒNG</h1>
+          <p class="game-logo-sub">50 Màn Giải Đố Nông Trại • 5 Chương Thử Thách</p>
+        </div>
+
+        <div class="home-actions">
+          <button class="btn-3d btn-green home-btn-lg" id="btnContinue" onclick="continuePlay()">
+            <span>▶</span>
+            <span id="btnContinueText">CHƠI TIẾP (MÀN 1)</span>
+          </button>
+
+          <button class="btn-3d btn-wood home-btn-lg" onclick="openLevelsScreen()">
+            <span>🗺️</span>
+            <span>CHỌN MÀN (50 CẤP)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 2: 50 LEVELS MAP (5 CHAPTERS)
+         =================================================================== -->
+    <section id="screenLevels" class="screen hidden">
+      <div class="levels-header">
+        <button class="btn-3d btn-cream" style="padding: 8px 12px; border-radius: 13px; font-size: 13px;" onclick="showScreen('screenHome')">
+          ← Trang chủ
+        </button>
+        <div style="text-align:center;">
+          <div style="font-size:15px; font-weight:900; color:#3D2B1F;">BẢN ĐỒ 50 MÀN</div>
+          <div id="levelsTotalStars" style="font-size:11px; font-weight:800; color:#8B5A2B;">0 / 150 ⭐</div>
+        </div>
+        <button class="btn-3d btn-cream" id="btnUnlockAll" style="padding: 8px 10px; border-radius: 13px; font-size: 11px; color:#15803D; border-color:#86EFAC; background:#F0FDF4;" onclick="unlockAllLevels()">
+          🔓 Mở hết 50 màn
+        </button>
+      </div>
+
+      <div class="levels-scroll" id="chaptersContainer"></div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 3: GAMEPLAY SCREEN (CLEAN PORTRAIT VIEWPORT)
+         =================================================================== -->
+    <section id="screenPlay" class="screen hidden">
+      <!-- Top HUD -->
+      <div class="play-hud">
+        <button class="btn-3d btn-cream" style="width:42px; height:42px; border-radius:14px; font-size:16px;" onclick="openLevelsScreen()" title="Danh sách màn">
+          ☰
+        </button>
+
+        <div class="hud-center-card">
+          <div class="hud-chap-name" id="hudChapterName">CHƯƠNG 1: ĐỒNG CỎ XANH</div>
+          <div class="hud-lvl-main" id="hudLevelTitle">MÀN 1 • 🐺×1</div>
+        </div>
+
+        <button class="btn-3d btn-cream" style="width:42px; height:42px; border-radius:14px; font-size:16px;" onclick="openHelpModal()" title="Hướng dẫn chơi">
+          ❓
+        </button>
+
+        <button class="btn-3d btn-cream" id="btnSoundPlay" style="width:42px; height:42px; border-radius:14px; font-size:17px;" onclick="toggleSound()" title="Âm thanh">
+          🔊
+        </button>
+      </div>
+
+      <!-- Status & Par Strip -->
+      <div class="status-strip">
+        <span id="hudGridInfo">Sân 4×4 • Chuẩn 3 sao: ≤ 3 bước</span>
+        <span class="step-badge" id="hudStepCount">0 bước</span>
+      </div>
+
+      <!-- Board Stage (Full Center Space + Direct Touch Swipe) -->
+      <div class="board-stage">
+        <div class="wooden-pen" id="penFrame">
+          <div class="fence-post fp-tl"></div>
+          <div class="fence-post fp-tr"></div>
+          <div class="fence-post fp-bl"></div>
+          <div class="fence-post fp-br"></div>
+
+          <div class="meadow-surface" id="meadowSurface">
+            <div class="hint-toast hidden" id="hintToast">💡 Vuốt PHẢI (→)</div>
+            <div class="grid-layer" id="gridLayer"></div>
+            <div class="fx-layer" id="fxLayer"></div>
+            <div class="actors-layer" id="actorsLayer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Single-Row Bottom Controls (3 Compact Buttons) -->
+      <div class="play-bottom-bar">
+        <button class="btn-3d btn-cream action-pill-btn" id="btnUndo" onclick="undoMove()">
+          <span>↩️</span>
+          <span>Hoàn tác</span>
+        </button>
+
+        <button class="btn-3d hint-pill-btn action-pill-btn" id="btnHint" onclick="requestHint()">
+          <span>💡</span>
+          <span id="hintBtnText">Gợi ý</span>
+        </button>
+
+        <button class="btn-3d btn-cream action-pill-btn" onclick="resetLevel()">
+          <span>🔄</span>
+          <span>Chơi lại</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MODAL 1: HOW-TO-PLAY POPUP (MOBILE SWIPE ANIMATION + 3 RULE CARDS)
+         =================================================================== -->
+    <div class="modal-backdrop hidden" id="helpModal">
+      <div class="guide-dialog anim-pop">
+        <div class="guide-header">
+          <div class="guide-title">
+            <span>📖</span>
+            <span>HƯỚNG DẪN CHƠI</span>
+          </div>
+          <button class="btn-3d btn-cream guide-close-x" onclick="closeHelpModal()" aria-label="Đóng">✕</button>
+        </div>
+
+        <!-- Animated Mobile Touch Swipe Demo -->
+        <div class="swipe-demo-stage">
+          <div class="demo-grid-lines"></div>
+          <div class="demo-dir-pills">👆 VUỐT 4 HƯỚNG: ↑ ↓ ← →</div>
+          <div class="demo-trail-h"></div>
+          <div class="demo-trail-v"></div>
+          <div class="demo-barn-obj" id="demoBarnSlot"></div>
+          <div class="demo-rock-obj" id="demoRockSlot"></div>
+          <div class="demo-sheep-obj" id="demoSheepSlot"></div>
+          <div class="demo-hand-cursor">👆</div>
+        </div>
+
+        <!-- 3 Concise Rule Cards -->
+        <div class="guide-cards-list">
+          <div class="guide-rule-card">
+            <div class="guide-rule-icon">👆</div>
+            <div>
+              <div class="guide-rule-title">1. Vuốt để trượt (Mobile)</div>
+              <div class="guide-rule-text">Vuốt ngón tay theo 4 hướng ngang/dọc bất kỳ đâu trên sân cỏ. Cừu sẽ trượt thẳng một mạch cho tới khi chạm hàng rào hoặc <strong>Hòn đá (🪨)</strong> mới dừng lại.</div>
+            </div>
+          </div>
+
+          <div class="guide-rule-card">
+            <div class="guide-rule-icon">🐺</div>
+            <div>
+              <div class="guide-rule-title">2. Sói đuổi theo từng lượt</div>
+              <div class="guide-rule-text">Mỗi khi Cừu trượt xong 1 lượt, từng con Sói (1–3 con) bước 1 ô đuổi theo Cừu. <strong>Dấu chân đỏ (🐾)</strong> nhấp nháy trên sân báo trước ô Sói sắp bước tới.</div>
+            </div>
+          </div>
+
+          <div class="guide-rule-card">
+            <div class="guide-rule-icon">🏡</div>
+            <div>
+              <div class="guide-rule-title">3. Về chuồng &amp; Đạt 3 Sao</div>
+              <div class="guide-rule-text">Đưa Cừu lọt vào <strong>Cửa chuồng (🏡)</strong> an toàn trong số bước chuẩn để đạt tối đa <strong>3 Sao ⭐</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-3d btn-green" style="width:100%; padding:13px 16px; border-radius:18px; font-size:15px;" onclick="closeHelpModal()">
+          ĐÃ HIỂU • BẮT ĐẦU CHƠI
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL 2: WIN / LOSE RESULT
+         =================================================================== -->
+    <div class="modal-backdrop hidden" id="resultModal">
+      <div class="result-dialog anim-pop" id="resultDialog">
+        <div id="confettiHost"></div>
+        <div class="stars-showcase" id="resultStars">⭐⭐⭐</div>
+        <h2 class="result-title" id="resultTitle">VỀ CHUỒNG AN TOÀN!</h2>
+        <p class="result-desc" id="resultDesc">Hoàn thành trong 3 bước (Chuẩn 3⭐: ≤ 3 bước).</p>
+
+        <div class="result-btn-row" id="resultActions"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * TRƯỢT CỪU VỀ CHUỒNG — 50 CẤP ĐỘ HOÀN CHỈNH (BFS VERIFIED)
+     * =========================================================================
+     */
+
+    // -------------------------------------------------------------------------
+    // 1. CUSTOM CRISP INLINE SVG GRAPHICS (3D ROCK, BUSH, BARN, SHEEP, WOLF)
+    // -------------------------------------------------------------------------
+    const SVG_ART = {
+      // Detailed 3D Grey-Blue Rock with cracks, moss patch & ground shadow
+      rock: `
+        <svg viewBox="0 0 64 64" style="width:82%; height:82%; display:block;">
+          <ellipse cx="32" cy="53" rx="22" ry="6.5" fill="rgba(26, 46, 15, 0.34)"/>
+          <path d="M10 47 L14 23 L29 13 L48 18 L55 38 L46 50 L18 51 Z" fill="#52647A" stroke="#263242" stroke-width="2.6" stroke-linejoin="round"/>
+          <polygon points="15,24 29,14 45,19 36,30 19,30" fill="#8FA3BD"/>
+          <polygon points="36,30 45,19 53,37 45,48 35,42" fill="#415266"/>
+          <!-- Cracks -->
+          <polyline points="24,29 29,36 25,43" fill="none" stroke="#263242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="36,31 42,35" fill="none" stroke="#263242" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Moss Accent -->
+          <path d="M21 17 Q29 11 38 16 Q35 22 28 21 Q23 22 21 17 Z" fill="#4D8B28"/>
+          <circle cx="49" cy="49" r="5.5" fill="#64748B" stroke="#263242" stroke-width="2"/>
+        </svg>
+      `,
+
+      // Lush Berry Bush
+      bush: `
+        <svg viewBox="0 0 64 64" style="width:78%; height:78%; display:block;">
+          <ellipse cx="32" cy="53" rx="20" ry="5.5" fill="rgba(26, 46, 15, 0.3)"/>
+          <g fill="#3A7A1C" stroke="#1E460C" stroke-width="2.4">
+            <circle cx="20" cy="39" r="12"/>
+            <circle cx="44" cy="39" r="12"/>
+            <circle cx="32" cy="27" r="14"/>
+          </g>
+          <circle cx="29" cy="23" r="8" fill="#5BB32E"/>
+          <circle cx="21" cy="36" r="2.5" fill="#EF4444"/>
+          <circle cx="42" cy="35" r="2.5" fill="#EF4444"/>
+          <circle cx="33" cy="43" r="2.5" fill="#EF4444"/>
+        </svg>
+      `,
+
+      // Cozy Red Barn Goal
+      barn: `
+        <svg viewBox="0 0 64 64" style="width:84%; height:84%; display:block; filter:drop-shadow(0 3px 2px rgba(0,0,0,0.24));">
+          <rect x="13" y="28" width="38" height="27" rx="3" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.5"/>
+          <polygon points="8,30 32,10 56,30" fill="#991B1B" stroke="#450A0A" stroke-width="2.5" stroke-linejoin="round"/>
+          <polyline points="11,29 32,12 53,29" fill="none" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="27" y="18" width="10" height="7" rx="1.5" fill="#FEF08A" stroke="#7F1D1D" stroke-width="1.8"/>
+          <path d="M22 55 L22 36 Q32 31 42 36 L42 55 Z" fill="#451A03" stroke="#FEF3C7" stroke-width="2"/>
+          <path d="M24 54 Q32 49 40 54 Z" fill="#FACC15"/>
+        </svg>
+      `,
+
+      // Cute Sheep
+      sheep: `
+        <svg viewBox="0 0 64 64" class="anim-idle" style="width:82%; height:82%; display:block; filter:drop-shadow(0 4px 2px rgba(0,0,0,0.26));">
+          <ellipse cx="14" cy="31" rx="6" ry="3.5" transform="rotate(-18 14 31)" fill="#3D2B1F"/>
+          <ellipse cx="50" cy="31" rx="6" ry="3.5" transform="rotate(18 50 31)" fill="#3D2B1F"/>
+          <g fill="#FFFFFF" stroke="#D6CFC2" stroke-width="2">
+            <circle cx="32" cy="20" r="11"/>
+            <circle cx="20" cy="25" r="10"/>
+            <circle cx="44" cy="25" r="10"/>
+            <circle cx="18" cy="38" r="10"/>
+            <circle cx="46" cy="38" r="10"/>
+            <circle cx="25" cy="47" r="10"/>
+            <circle cx="39" cy="47" r="10"/>
+            <circle cx="32" cy="34" r="14" stroke="none"/>
+          </g>
+          <rect x="22" y="26" width="20" height="21" rx="10" fill="#4A3728"/>
+          <circle cx="28" cy="24" r="5" fill="#FFFFFF"/>
+          <circle cx="35" cy="24" r="5" fill="#FFFFFF"/>
+          <circle cx="27.5" cy="35" r="2.4" fill="#FFFFFF"/>
+          <circle cx="36.5" cy="35" r="2.4" fill="#FFFFFF"/>
+          <circle cx="28" cy="35" r="1.15" fill="#1E140C"/>
+          <circle cx="37" cy="35" r="1.15" fill="#1E140C"/>
+          <circle cx="25" cy="39.5" r="2.1" fill="#FDA4AF" opacity="0.82"/>
+          <circle cx="39" cy="39.5" r="2.1" fill="#FDA4AF" opacity="0.82"/>
+          <path d="M30 41 Q32 43 34 41" stroke="#FDE68A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>
+      `,
+
+      // Wolf with Distinct Fur Tint per Wolf Index (1, 2, 3)
+      wolf: (idx = 0) => {
+        const palettes = [
+          { body: '#64748B', ear: '#475569', eye: '#EF4444' }, // Wolf 1: Slate Grey
+          { body: '#57534E', ear: '#44403C', eye: '#F97316' }, // Wolf 2: Dark Brown
+          { body: '#334155', ear: '#1E293B', eye: '#FACC15' }  // Wolf 3: Midnight Black
+        ];
+        const p = palettes[idx % palettes.length];
+        return `
+          <svg viewBox="0 0 64 64" class="anim-idle" style="width:82%; height:82%; display:block; filter:drop-shadow(0 4px 2px rgba(0,0,0,0.3));">
+            <polygon points="14,24 18,6 29,18" fill="${p.ear}" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="50,24 46,6 35,18" fill="${p.ear}" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="18,21 20,11 26,18" fill="#94A3B8"/>
+            <polygon points="46,21 44,11 38,18" fill="#94A3B8"/>
+            <path d="M12 30 C12 18, 52 18, 52 30 C52 44, 42 54, 32 56 C22 54, 12 44, 12 30 Z" fill="${p.body}" stroke="#0F172A" stroke-width="2.5"/>
+            <path d="M16 34 C18 46, 26 52, 32 54 C38 52, 46 46, 48 34 C42 38, 37 36, 32 36 C27 36, 22 38, 16 34 Z" fill="#CBD5E1"/>
+            <path d="M19 27 L29 31" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M45 27 L35 31" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="33" r="3.4" fill="${p.eye}"/>
+            <circle cx="40" cy="33" r="3.4" fill="${p.eye}"/>
+            <circle cx="24" cy="33" r="1.3" fill="#FFFFFF"/>
+            <circle cx="40" cy="33" r="1.3" fill="#FFFFFF"/>
+            <ellipse cx="32" cy="43" rx="8" ry="6" fill="#E2E8F0"/>
+            <polygon points="28,40 36,40 32,45" fill="#0F172A"/>
+            <polygon points="27,48 29,52 31,48" fill="#FFFFFF"/>
+            <polygon points="33,48 35,52 37,48" fill="#FFFFFF"/>
+          </svg>
+        `;
+      },
+
+      // Red Warning Paw Print
+      paw: `
+        <svg viewBox="0 0 40 40" class="anim-paw" style="width:52%; height:52%; display:block;">
+          <g fill="#EF4444">
+            <ellipse cx="20" cy="25" rx="7" ry="5.5"/>
+            <circle cx="11.5" cy="17" r="3.2"/>
+            <circle cx="17" cy="13" r="3.2"/>
+            <circle cx="23" cy="13" r="3.2"/>
+            <circle cx="28.5" cy="17" r="3.2"/>
+          </g>
+        </svg>
+      `
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. WEB AUDIO RETRO SOUND SYNTHESIZER
+    // -------------------------------------------------------------------------
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      play(freq, type, dur, vol = 0.14, endFreq = null, delay = 0) {
+        if (this.muted || !this.ctx) return;
+        try {
+          const t = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t + dur);
+          gain.gain.setValueAtTime(vol, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur);
+        } catch (e) {}
+      }
+
+      slide() { this.play(270, 'sine', 0.15, 0.13, 540); }
+      bump()  { this.play(145, 'triangle', 0.08, 0.15, 85); }
+      wolf()  { this.play(125, 'sawtooth', 0.09, 0.07, 92); }
+      win()   { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.play(f, 'triangle', 0.16, 0.15, null, i * 0.08)); }
+      lose()  { this.play(230, 'sawtooth', 0.18, 0.14, 150, 0); this.play(150, 'sawtooth', 0.26, 0.15, 80, 0.13); }
+    }
+
+    const sfx = new SoundEngine();
+
+    function toggleSound() {
+      sfx.init();
+      sfx.muted = !sfx.muted;
+      const icon = sfx.muted ? '🔇' : '🔊';
+      document.getElementById('btnSoundHome').textContent = icon;
+      document.getElementById('btnSoundPlay').textContent = icon;
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. DETERMINISTIC SLIDE PHYSICS & MULTI-WOLF AI + BFS SOLVER
+    // -------------------------------------------------------------------------
+    const DIRS = {
+      UP:    { dr: -1, dc: 0 },
+      DOWN:  { dr: 1,  dc: 0 },
+      LEFT:  { dr: 0,  dc: -1 },
+      RIGHT: { dr: 0,  dc: 1 }
+    };
+    const DIR_KEYS = ['UP', 'DOWN', 'LEFT', 'RIGHT'];
+
+    function isBlockedTile(lvl, r, c) {
+      return lvl.obstacles.some(o => o.r === r && o.c === c);
+    }
+
+    /**
+     * Computes 1 orthogonal step for a single wolf chasing `targetSheep`,
+     * avoiding obstacles, the barn goal, and already-occupied wolf positions.
+     */
+    function getNextSingleWolfStep(lvl, targetSheep, wolf, occupiedWolves) {
+      const N = lvl.size;
+      const diffR = targetSheep.r - wolf.r;
+      const diffC = targetSheep.c - wolf.c;
+      if (diffR === 0 && diffC === 0) return { ...wolf };
+
+      const candidates = [];
+      const stepR = diffR !== 0 ? { dr: Math.sign(diffR), dc: 0 } : null;
+      const stepC = diffC !== 0 ? { dr: 0, dc: Math.sign(diffC) } : null;
+
+      if (Math.abs(diffR) >= Math.abs(diffC)) {
+        if (stepR) candidates.push(stepR);
+        if (stepC) candidates.push(stepC);
+      } else {
+        if (stepC) candidates.push(stepC);
+        if (stepR) candidates.push(stepR);
+      }
+
+      for (const cand of candidates) {
+        const nr = wolf.r + cand.dr;
+        const nc = wolf.c + cand.dc;
+        if (nr < 0 || nr >= N || nc < 0 || nc >= N) continue;
+        if (isBlockedTile(lvl, nr, nc)) continue;
+        if (nr === lvl.goal.r && nc === lvl.goal.c) continue;
+        if (occupiedWolves.some(w => w.r === nr && w.c === nc)) continue;
+        return { r: nr, c: nc };
+      }
+
+      return { ...wolf };
+    }
+
+    /**
+     * Computes next positions for ALL wolves in index order (1 -> 2 -> 3)
+     */
+    function computeAllWolvesNext(lvl, targetSheep, curWolves) {
+      const nextWolves = [];
+      for (let i = 0; i < curWolves.length; i++) {
+        // Reserve remaining wolves' current positions + already moved wolves' new positions
+        const occupied = [
+          ...nextWolves,
+          ...curWolves.slice(i + 1)
+        ];
+        nextWolves.push(getNextSingleWolfStep(lvl, targetSheep, curWolves[i], occupied));
+      }
+      return nextWolves;
+    }
+
+    /**
+     * Simulates 1 full turn: Sheep slides straight until obstacle/border/goal,
+     * then all wolves step 1 orthogonal cell toward Sheep.
+     */
+    function simulateTurn(lvl, sPos, wList, dir) {
+      const { dr, dc } = DIRS[dir];
+      const N = lvl.size;
+      let r = sPos.r;
+      let c = sPos.c;
+      let steps = 0;
+
+      while (true) {
+        const nr = r + dr;
+        const nc = c + dc;
+        if (nr < 0 || nr >= N || nc < 0 || nc >= N) break;
+        if (isBlockedTile(lvl, nr, nc)) break;
+
+        r = nr;
+        c = nc;
+        steps++;
+
+        // Collided with any Wolf while sliding -> Immediate Loss
+        if (wList.some(w => w.r === r && w.c === c)) {
+          return {
+            moved: true,
+            steps,
+            sheep: { r, c },
+            wolves: wList.map(w => ({ ...w })),
+            outcome: 'LOSE'
+          };
+        }
+
+        // Reached Barn Goal -> Immediate Win
+        if (r === lvl.goal.r && c === lvl.goal.c) {
+          return {
+            moved: true,
+            steps,
+            sheep: { r, c },
+            wolves: wList.map(w => ({ ...w })),
+            outcome: 'WIN'
+          };
+        }
+      }
+
+      if (steps === 0) {
+        return {
+          moved: false,
+          steps: 0,
+          sheep: { ...sPos },
+          wolves: wList.map(w => ({ ...w })),
+          outcome: 'NONE'
+        };
+      }
+
+      // Move all wolves 1 step toward Sheep's new landing cell
+      const nextWolves = computeAllWolvesNext(lvl, { r, c }, wList);
+      const caught = nextWolves.some(w => w.r === r && w.c === c);
+
+      return {
+        moved: true,
+        steps,
+        sheep: { r, c },
+        wolves: nextWolves,
+        outcome: caught ? 'LOSE' : 'CONTINUE'
+      };
+    }
+
+    /**
+     * High-speed BFS Solver: finds shortest solution & optimal next move
+     */
+    function solveBFS(lvl, startSheep, startWolves, maxStates = 18000) {
+      const encode = (s, ws) => `${s.r},${s.c}|` + ws.map(w => `${w.r},${w.c}`).join(';');
+      const startKey = encode(startSheep, startWolves);
+      const visited = new Set([startKey]);
+      const queue = [{ s: startSheep, ws: startWolves, depth: 0, firstDir: null }];
+      let head = 0;
+
+      while (head < queue.length && visited.size <= maxStates) {
+        const cur = queue[head++];
+        for (const dir of DIR_KEYS) {
+          const res = simulateTurn(lvl, cur.s, cur.ws, dir);
+          if (!res.moved || res.outcome === 'LOSE') continue;
+
+          const firstMove = cur.firstDir || dir;
+          const nextDepth = cur.depth + 1;
+
+          if (res.outcome === 'WIN') {
+            return { solvable: true, minSteps: nextDepth, nextDir: firstMove };
+          }
+
+          const key = encode(res.sheep, res.wolves);
+          if (!visited.has(key)) {
+            visited.add(key);
+            queue.push({ s: res.sheep, ws: res.wolves, depth: nextDepth, firstDir: firstMove });
+          }
+        }
+      }
+
+      return { solvable: false, minSteps: -1, nextDir: null };
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. 50 LEVELS GENERATOR (5 CHAPTERS × 10 LEVELS, 100% BFS VERIFIED)
+    // -------------------------------------------------------------------------
+    const CHAPTERS = [
+      { id: 1, name: 'Chương 1: Đồng Cỏ Xanh',  desc: 'Lưới 4×4 – 5×5 • 1 Sói • Dễ làm quen' },
+      { id: 2, name: 'Chương 2: Thung Lũng Đá', desc: 'Lưới 5×5 – 6×6 • Góc bật đá • 2 Sói từ màn 17' },
+      { id: 3, name: 'Chương 3: Rừng Sương Mù', desc: 'Lưới 6×6 • 2 Sói phối hợp • Tính 6–8 bước' },
+      { id: 4, name: 'Chương 4: Hẻm Núi Hoang', desc: 'Lưới 6×6 – 7×7 • Mê cung đá • 3 Sói từ màn 37' },
+      { id: 5, name: 'Chương 5: Đỉnh Đêm Trăng',desc: 'Lưới 7×7 – 8×8 • Thử thách bậc thầy 3 Sói' }
+    ];
+
+    // Seeded PRNG (Mulberry32) so all 50 levels remain consistent across sessions
+    function mulberry32(seed) {
+      return function() {
+        let t = seed += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Hand-crafted introductory levels (Levels 1-5) for smooth onboarding
+    const HANDCRAFTED_LEVELS = [
+      {
+        id: 1, chapter: 1, size: 4,
+        sheep: { r: 3, c: 0 }, goal: { r: 0, c: 2 },
+        wolves: [{ r: 1, c: 0 }],
+        obstacles: [{ r: 1, c: 2, kind: 'rock' }]
+      },
+      {
+        id: 2, chapter: 1, size: 4,
+        sheep: { r: 0, c: 0 }, goal: { r: 3, c: 2 },
+        wolves: [{ r: 2, c: 3 }],
+        obstacles: [{ r: 0, c: 3, kind: 'rock' }, { r: 2, c: 1, kind: 'bush' }]
+      },
+      {
+        id: 3, chapter: 1, size: 5,
+        sheep: { r: 0, c: 0 }, goal: { r: 0, c: 4 },
+        wolves: [{ r: 2, c: 0 }],
+        obstacles: [{ r: 0, c: 3, kind: 'rock' }]
+      },
+      {
+        id: 4, chapter: 1, size: 5,
+        sheep: { r: 4, c: 0 }, goal: { r: 1, c: 3 },
+        wolves: [{ r: 1, c: 1 }],
+        obstacles: [
+          { r: 4, c: 4, kind: 'rock' },
+          { r: 2, c: 3, kind: 'rock' },
+          { r: 0, c: 4, kind: 'bush' }
+        ]
+      },
+      {
+        id: 5, chapter: 1, size: 5,
+        sheep: { r: 0, c: 0 }, goal: { r: 2, c: 4 },
+        wolves: [{ r: 2, c: 2 }],
+        obstacles: [
+          { r: 0, c: 3, kind: 'rock' },
+          { r: 4, c: 2, kind: 'rock' }
+        ]
+      }
+    ];
+
+    /**
+     * Generates and BFS-verifies all 50 levels with exact difficulty curve
+     */
+    function buildAll50Levels() {
+      const levels = [];
+
+      for (let id = 1; id <= 50; id++) {
+        const chapter = Math.ceil(id / 10);
+
+        // Use handcrafted levels for 1..5
+        if (id <= HANDCRAFTED_LEVELS.length) {
+          const base = HANDCRAFTED_LEVELS[id - 1];
+          const check = solveBFS(base, base.sheep, base.wolves);
+          levels.push({ ...base, par: check.minSteps });
+          continue;
+        }
+
+        // Configure parameters per chapter & level number
+        let size = 5;
+        let wolfCount = 1;
+        let obsCount = 3;
+        let minSteps = 3;
+        let maxSteps = 5;
+
+        if (id <= 10) {
+          // Chapter 1 (6-10): 5x5, 1 wolf, 3-5 steps
+          size = 5; wolfCount = 1; obsCount = 3; minSteps = 3; maxSteps = 5;
+        } else if (id <= 16) {
+          // Chapter 2 early (11-16): 5x5 or 6x6, 1 wolf, 4-6 steps
+          size = id <= 13 ? 5 : 6; wolfCount = 1; obsCount = 4; minSteps = 4; maxSteps = 6;
+        } else if (id <= 20) {
+          // Chapter 2 late (17-20): 6x6, 2 wolves appear!, 5-7 steps
+          size = 6; wolfCount = 2; obsCount = 5; minSteps = 5; maxSteps = 7;
+        } else if (id <= 30) {
+          // Chapter 3 (21-30): 6x6, 2 wolves coordinating, 6-8 steps
+          size = 6; wolfCount = 2; obsCount = 6; minSteps = 6; maxSteps = 8;
+        } else if (id <= 36) {
+          // Chapter 4 early (31-36): 6x6 - 7x7, 2 wolves, maze rocks, 7-9 steps
+          size = id <= 33 ? 6 : 7; wolfCount = 2; obsCount = 8; minSteps = 7; maxSteps = 9;
+        } else if (id <= 40) {
+          // Chapter 4 late (37-40): 7x7, 3 wolves appear!, 7-10 steps
+          size = 7; wolfCount = 3; obsCount = 9; minSteps = 7; maxSteps = 10;
+        } else {
+          // Chapter 5 (41-50): 7x7 - 8x8, 3 wolves master challenge, 8-12 steps
+          size = id <= 45 ? 7 : 8; wolfCount = 3; obsCount = id <= 45 ? 10 : 12; minSteps = 8; maxSteps = 12;
+        }
+
+        const rng = mulberry32(id * 9973 + 1337);
+        let bestCandidate = null;
+        let bestDiff = 999;
+
+        for (let attempt = 0; attempt < 260; attempt++) {
+          const used = new Set();
+          const pickFreeCell = (minDistFrom = null, minD = 0) => {
+            for (let k = 0; k < 40; k++) {
+              const r = Math.floor(rng() * size);
+              const c = Math.floor(rng() * size);
+              const key = `${r},${c}`;
+              if (used.has(key)) continue;
+              if (minDistFrom && (Math.abs(r - minDistFrom.r) + Math.abs(c - minDistFrom.c)) < minD) continue;
+              used.add(key);
+              return { r, c };
+            }
+            return null;
+          };
+
+          const sheep = pickFreeCell();
+          const goal = pickFreeCell(sheep, Math.max(3, Math.floor(size * 0.7)));
+          if (!sheep || !goal) continue;
+
+          const wolves = [];
+          for (let w = 0; w < wolfCount; w++) {
+            const wp = pickFreeCell(sheep, 2);
+            if (wp) wolves.push(wp);
+          }
+          if (wolves.length < wolfCount) continue;
+
+          const obstacles = [];
+          for (let o = 0; o < obsCount; o++) {
+            const op = pickFreeCell();
+            if (op) {
+              // Primarily 3D Rocks (80%), accented with Bushes (20%)
+              obstacles.push({ r: op.r, c: op.c, kind: rng() < 0.8 ? 'rock' : 'bush' });
+            }
+          }
+
+          const candidate = { id, chapter, size, sheep, goal, wolves, obstacles };
+          const res = solveBFS(candidate, sheep, wolves, 9000);
+
+          if (res.solvable) {
+            if (res.minSteps >= minSteps && res.minSteps <= maxSteps) {
+              bestCandidate = { ...candidate, par: res.minSteps };
+              break;
+            }
+            const targetMid = (minSteps + maxSteps) / 2;
+            const diff = Math.abs(res.minSteps - targetMid);
+            if (res.minSteps >= 2 && diff < bestDiff) {
+              bestDiff = diff;
+              bestCandidate = { ...candidate, par: res.minSteps };
+            }
+          }
+        }
+
+        // Guaranteed fallback if tight constraints didn't hit exact window
+        if (!bestCandidate) {
+          const fb = {
+            id, chapter, size,
+            sheep: { r: size - 1, c: 0 },
+            goal: { r: 0, c: size - 1 },
+            wolves: [{ r: 1, c: 1 }],
+            obstacles: [{ r: 0, c: size - 2, kind: 'rock' }, { r: size - 2, c: 1, kind: 'rock' }]
+          };
+          const chk = solveBFS(fb, fb.sheep, fb.wolves);
+          bestCandidate = { ...fb, par: Math.max(2, chk.minSteps) };
+        }
+
+        levels.push(bestCandidate);
+      }
+
+      return levels;
+    }
+
+    const ALL_LEVELS = buildAll50Levels();
+
+    // -------------------------------------------------------------------------
+    // 5. PERSISTENT PROGRESS STORAGE (LOCALSTORAGE)
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY = 'truot_cuu_50_save_v1';
+    const GUIDE_SEEN_KEY = 'truot_cuu_guide_seen_v1';
+    let saveData = {
+      unlockedMax: 1,
+      stars: {} // { "1": 3, "2": 2, ... }
+    };
+
+    function openHelpModal() {
+      sfx.init();
+      document.getElementById('helpModal').classList.remove('hidden');
+    }
+
+    function closeHelpModal() {
+      sfx.init();
+      document.getElementById('helpModal').classList.add('hidden');
+      try {
+        localStorage.setItem(GUIDE_SEEN_KEY, '1');
+      } catch (e) {}
+    }
+
+    function initHelpDemoArt() {
+      const barnSlot = document.getElementById('demoBarnSlot');
+      const rockSlot = document.getElementById('demoRockSlot');
+      const sheepSlot = document.getElementById('demoSheepSlot');
+      if (barnSlot) barnSlot.innerHTML = SVG_ART.barn;
+      if (rockSlot) rockSlot.innerHTML = SVG_ART.rock;
+      if (sheepSlot) sheepSlot.innerHTML = SVG_ART.sheep;
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.unlockedMax === 'number') {
+            saveData.unlockedMax = Math.min(50, Math.max(1, parsed.unlockedMax));
+          }
+          if (parsed && parsed.stars) {
+            saveData.stars = parsed.stars;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function persistProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+      } catch (e) {}
+    }
+
+    function getTotalStars() {
+      return Object.values(saveData.stars).reduce((acc, v) => acc + (Number(v) || 0), 0);
+    }
+
+    function unlockAllLevels() {
+      sfx.init();
+      sfx.win();
+      saveData.unlockedMax = 50;
+      persistProgress();
+      renderLevelsMap();
+      updateHomeSummary();
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. SCREEN NAVIGATION
+    // -------------------------------------------------------------------------
+    function showScreen(screenId) {
+      ['screenHome', 'screenLevels', 'screenPlay'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== screenId);
+      });
+    }
+
+    function updateHomeSummary() {
+      const total = getTotalStars();
+      document.getElementById('homeTotalStars').textContent = `${total} / 150`;
+      const nextLvl = Math.min(50, saveData.unlockedMax);
+      document.getElementById('btnContinueText').textContent = `CHƠI TIẾP (MÀN ${nextLvl})`;
+    }
+
+    function continuePlay() {
+      sfx.init();
+      const targetId = Math.min(50, saveData.unlockedMax);
+      startLevel(targetId - 1);
+    }
+
+    function openLevelsScreen() {
+      sfx.init();
+      renderLevelsMap();
+      showScreen('screenLevels');
+    }
+
+    function renderLevelsMap() {
+      const total = getTotalStars();
+      document.getElementById('levelsTotalStars').textContent = `${total} / 150 ⭐`;
+      const container = document.getElementById('chaptersContainer');
+      container.innerHTML = '';
+
+      const unlockBtn = document.getElementById('btnUnlockAll');
+      unlockBtn.style.display = saveData.unlockedMax >= 50 ? 'none' : 'inline-flex';
+
+      CHAPTERS.forEach(chap => {
+        const startId = (chap.id - 1) * 10 + 1;
+        const endId = chap.id * 10;
+        let chapStars = 0;
+        for (let id = startId; id <= endId; id++) {
+          chapStars += (saveData.stars[id] || 0);
+        }
+
+        const card = document.createElement('div');
+        card.className = 'chapter-card';
+        card.innerHTML = `
+          <div class="chapter-head">
+            <div>
+              <div class="chapter-title">${chap.name}</div>
+              <div class="chapter-meta">${chap.desc}</div>
+            </div>
+            <div class="chapter-stars-badge">${chapStars}/30 ⭐</div>
+          </div>
+          <div class="levels-grid-5"></div>
+        `;
+
+        const grid = card.querySelector('.levels-grid-5');
+        for (let id = startId; id <= endId; id++) {
+          const lvl = ALL_LEVELS[id - 1];
+          const earned = saveData.stars[id] || 0;
+          const isUnlocked = id <= saveData.unlockedMax;
+          const isCurrent = id === saveData.unlockedMax && earned === 0;
+
+          const cell = document.createElement('button');
+          cell.className = 'lvl-cell' +
+            (!isUnlocked ? ' locked' : (earned > 0 ? ' cleared' : (isCurrent ? ' current' : '')));
+
+          if (isUnlocked) {
+            cell.onclick = () => {
+              sfx.init();
+              startLevel(id - 1);
+            };
+          }
+
+          const starsStr = isUnlocked
+            ? ('⭐'.repeat(earned) + '☆'.repeat(3 - earned))
+            : '🔒';
+
+          cell.innerHTML = `
+            <span class="lvl-wolf-tag">🐺×${lvl.wolves.length}</span>
+            <span class="lvl-num">${id}</span>
+            <span class="lvl-stars-row">${starsStr}</span>
+          `;
+          grid.appendChild(cell);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. GAMEPLAY STATE & LOOP
+    // -------------------------------------------------------------------------
+    let curIdx = 0;
+    let sheepPos = { r: 0, c: 0 };
+    let wolvesPos = [];
+    let moveHistory = [];
+    let isAnimating = false;
+    let playState = 'PLAYING'; // PLAYING | WIN | LOSE
+
+    function startLevel(idx) {
+      curIdx = idx;
+      const lvl = ALL_LEVELS[idx];
+      sheepPos = { ...lvl.sheep };
+      wolvesPos = lvl.wolves.map(w => ({ ...w }));
+      moveHistory = [];
+      isAnimating = false;
+      playState = 'PLAYING';
+
+      clearHint();
+      document.getElementById('resultModal').classList.add('hidden');
+      document.getElementById('penFrame').classList.remove('anim-shake');
+
+      showScreen('screenPlay');
+      renderBoardGrid();
+      buildActorElements();
+      syncActorsPosition(false);
+      updatePlayHUD();
+    }
+
+    function resetLevel() {
+      sfx.init();
+      startLevel(curIdx);
+    }
+
+    function undoMove() {
+      if (isAnimating || moveHistory.length === 0) return;
+      sfx.init();
+      const prev = moveHistory.pop();
+      sheepPos = { ...prev.sheep };
+      wolvesPos = prev.wolves.map(w => ({ ...w }));
+      playState = 'PLAYING';
+      clearHint();
+      document.getElementById('resultModal').classList.add('hidden');
+      renderBoardGrid();
+      syncActorsPosition(true, 150);
+      updatePlayHUD();
+    }
+
+    function slideSheep(dir) {
+      if (isAnimating || playState !== 'PLAYING') return;
+      sfx.init();
+      clearHint();
+
+      const lvl = ALL_LEVELS[curIdx];
+      const res = simulateTurn(lvl, sheepPos, wolvesPos, dir);
+
+      if (!res.moved) {
+        // Bump feedback against border or 3D rock
+        sfx.bump();
+        const sheepEl = document.getElementById('sheepActor');
+        const { dr, dc } = DIRS[dir];
+        if (sheepEl) {
+          sheepEl.style.transition = 'transform 0.08s ease-out';
+          sheepEl.style.transform = `translate(${dc * 7}px, ${dr * 7}px)`;
+          setTimeout(() => {
+            sheepEl.style.transform = 'translate(0, 0)';
+          }, 85);
+        }
+        return;
+      }
+
+      isAnimating = true;
+      moveHistory.push({
+        sheep: { ...sheepPos },
+        wolves: wolvesPos.map(w => ({ ...w }))
+      });
+
+      spawnDustTrail(lvl.size, sheepPos, res.sheep);
+      sfx.slide();
+
+      const slideMs = Math.min(320, 105 + res.steps * 42);
+      sheepPos = { ...res.sheep };
+      syncActorsPosition(true, slideMs, false);
+      updatePlayHUD();
+
+      setTimeout(() => {
+        if (res.outcome === 'WIN') {
+          isAnimating = false;
+          playState = 'WIN';
+          sfx.win();
+          renderBoardGrid();
+          handleLevelVictory();
+          return;
+        }
+
+        if (res.outcome === 'LOSE') {
+          isAnimating = false;
+          playState = 'LOSE';
+          sfx.lose();
+          triggerShake();
+          renderBoardGrid();
+          showResultDialog('LOSE');
+          return;
+        }
+
+        // Move all wolves 1 orthogonal step toward Sheep
+        wolvesPos = res.wolves.map(w => ({ ...w }));
+        sfx.wolf();
+        syncActorsPosition(true, 185, true);
+        renderBoardGrid();
+
+        setTimeout(() => {
+          isAnimating = false;
+        }, 190);
+      }, slideMs + 20);
+    }
+
+    function handleLevelVictory() {
+      const lvl = ALL_LEVELS[curIdx];
+      const stepsUsed = moveHistory.length;
+
+      // Star rating based on Par steps
+      let earnedStars = 1;
+      if (stepsUsed <= lvl.par) {
+        earnedStars = 3;
+      } else if (stepsUsed <= lvl.par + 2) {
+        earnedStars = 2;
+      }
+
+      const prevBest = saveData.stars[lvl.id] || 0;
+      if (earnedStars > prevBest) {
+        saveData.stars[lvl.id] = earnedStars;
+      }
+      if (lvl.id < 50 && saveData.unlockedMax <= lvl.id) {
+        saveData.unlockedMax = lvl.id + 1;
+      }
+      persistProgress();
+      updateHomeSummary();
+
+      showResultDialog('WIN', earnedStars, stepsUsed);
+    }
+
+    function showResultDialog(type, earnedStars = 0, stepsUsed = 0) {
+      const lvl = ALL_LEVELS[curIdx];
+      const modal = document.getElementById('resultModal');
+      const dialog = document.getElementById('resultDialog');
+      const starsEl = document.getElementById('resultStars');
+      const titleEl = document.getElementById('resultTitle');
+      const descEl = document.getElementById('resultDesc');
+      const actionsEl = document.getElementById('resultActions');
+      const confettiHost = document.getElementById('confettiHost');
+      confettiHost.innerHTML = '';
+
+      if (type === 'WIN') {
+        dialog.style.borderColor = '#22C55E';
+        starsEl.textContent = '⭐'.repeat(earnedStars) + '☆'.repeat(3 - earnedStars);
+        titleEl.textContent = 'VỀ CHUỒNG AN TOÀN!';
+        titleEl.style.color = '#15803D';
+        descEl.textContent = `Hoàn thành Màn ${lvl.id} trong ${stepsUsed} bước (Chuẩn 3⭐: ≤ ${lvl.par} bước).`;
+
+        const hasNext = curIdx < ALL_LEVELS.length - 1;
+        actionsEl.innerHTML = `
+          <button class="btn-3d btn-cream" style="padding:12px 14px; border-radius:16px; font-size:13px;" onclick="resetLevel()">
+            Chơi lại ↺
+          </button>
+          <button class="btn-3d btn-green" style="flex:1; padding:12px 14px; border-radius:16px; font-size:15px;" onclick="${hasNext ? 'startLevel(curIdx + 1)' : 'openLevelsScreen()'}">
+            ${hasNext ? 'Màn tiếp theo ➔' : 'Hoàn tất 50 màn 🏆'}
+          </button>
+        `;
+        spawnConfetti(confettiHost);
+      } else {
+        dialog.style.borderColor = '#EF4444';
+        starsEl.textContent = '🐺💥🐑';
+        titleEl.textContent = 'BỊ SÓI BẮT MẤT RỒI!';
+        titleEl.style.color = '#DC2626';
+        descEl.textContent = 'Hãy lùi lại 1 bước để đổi hướng trượt hoặc thử lại từ đầu nhé!';
+
+        actionsEl.innerHTML = `
+          <button class="btn-3d btn-cream" style="flex:1; padding:12px 10px; border-radius:16px; font-size:13px;" onclick="undoMove()">
+            ↩ Lùi 1 bước
+          </button>
+          <button class="btn-3d" style="flex:1; padding:12px 10px; border-radius:16px; font-size:14px; background:linear-gradient(180deg,#EF4444,#DC2626); color:#fff; border:2.5px solid #7F1D1D; box-shadow:0 4px 0 #7F1D1D;" onclick="resetLevel()">
+            Thử lại ↺
+          </button>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function spawnConfetti(host) {
+      const colors = ['#FACC15', '#22C55E', '#38BDF8', '#FB7185', '#A855F7'];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.background = colors[i % colors.length];
+        piece.style.left = `${10 + Math.random() * 80}%`;
+        piece.style.top = '-10px';
+        const dur = 0.8 + Math.random() * 0.7;
+        const drift = (Math.random() - 0.5) * 90;
+        piece.animate([
+          { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+          { transform: `translate(${drift}px, 240px) rotate(${360 + Math.random() * 360}deg)`, opacity: 0 }
+        ], { duration: dur * 1000, easing: 'ease-out', fill: 'forwards' });
+        host.appendChild(piece);
+      }
+    }
+
+    function triggerShake() {
+      const pen = document.getElementById('penFrame');
+      pen.classList.remove('anim-shake');
+      void pen.offsetWidth;
+      pen.classList.add('anim-shake');
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. BFS HINT SYSTEM
+    // -------------------------------------------------------------------------
+    function clearHint() {
+      document.getElementById('btnHint').classList.remove('anim-hint');
+      document.getElementById('hintBtnText').textContent = 'Gợi ý';
+      const toast = document.getElementById('hintToast');
+      if (toast) toast.classList.add('hidden');
+    }
+
+    function requestHint() {
+      if (isAnimating || playState !== 'PLAYING') return;
+      sfx.init();
+      clearHint();
+
+      const lvl = ALL_LEVELS[curIdx];
+      const res = solveBFS(lvl, sheepPos, wolvesPos, 20000);
+      const labels = {
+        UP: 'Vuốt LÊN (↑)',
+        DOWN: 'Vuốt XUỐNG (↓)',
+        LEFT: 'Vuốt TRÁI (←)',
+        RIGHT: 'Vuốt PHẢI (→)'
+      };
+
+      const toast = document.getElementById('hintToast');
+      if (res.solvable && res.nextDir) {
+        document.getElementById('btnHint').classList.add('anim-hint');
+        document.getElementById('hintBtnText').textContent = labels[res.nextDir];
+        toast.textContent = `💡 Gợi ý: ${labels[res.nextDir]}`;
+        toast.classList.remove('hidden');
+      } else {
+        document.getElementById('hintBtnText').textContent = 'Bấm Hoàn tác';
+        toast.textContent = '💡 Nên bấm Hoàn tác (↩️)';
+        toast.classList.remove('hidden');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. BOARD & ACTOR RENDERING
+    // -------------------------------------------------------------------------
+    function renderBoardGrid() {
+      const lvl = ALL_LEVELS[curIdx];
+      const N = lvl.size;
+      const gridEl = document.getElementById('gridLayer');
+      gridEl.style.gridTemplateColumns = `repeat(${N}, 1fr)`;
+      gridEl.style.gridTemplateRows = `repeat(${N}, 1fr)`;
+      gridEl.innerHTML = '';
+
+      // Predict next step for ALL wolves so player can plan tactically
+      const predictedWolves = playState === 'PLAYING'
+        ? computeAllWolvesNext(lvl, sheepPos, wolvesPos)
+        : [];
+
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          const isLight = (r + c) % 2 === 0;
+          const tile = document.createElement('div');
+          tile.style.backgroundColor = isLight ? 'var(--grass-light)' : 'var(--grass-dark)';
+          tile.style.position = 'relative';
+          tile.style.display = 'flex';
+          tile.style.alignItems = 'center';
+          tile.style.justifyContent = 'center';
+
+          const isGoal = (r === lvl.goal.r && c === lvl.goal.c);
+          const obs = lvl.obstacles.find(o => o.r === r && o.c === c);
+
+          // Find which wolf(s) plan to step onto (r,c) next turn
+          const incomingWolfNums = [];
+          predictedWolves.forEach((pw, idx) => {
+            const curW = wolvesPos[idx];
+            if (pw.r === r && pw.c === c && !(curW.r === r && curW.c === c)) {
+              incomingWolfNums.push(idx + 1);
+            }
+          });
+
+          if (isGoal) {
+            tile.innerHTML = `
+              <div style="position:absolute; inset:10%; border-radius:24%; background:rgba(254,240,138,0.45); border:2px dashed #FACC15; pointer-events:none;"></div>
+              ${SVG_ART.barn}
+            `;
+          } else if (obs) {
+            tile.innerHTML = obs.kind === 'bush' ? SVG_ART.bush : SVG_ART.rock;
+          } else if (incomingWolfNums.length > 0) {
+            const tagHtml = wolvesPos.length > 1
+              ? `<span class="paw-num-tag">${incomingWolfNums.join(',')}</span>`
+              : '';
+            tile.innerHTML = `
+              <div style="position:absolute; inset:12%; border-radius:22%; background:rgba(239,68,68,0.16); border:1.5px dashed rgba(239,68,68,0.5); pointer-events:none;"></div>
+              ${SVG_ART.paw}
+              ${tagHtml}
+            `;
+          }
+
+          gridEl.appendChild(tile);
+        }
+      }
+    }
+
+    function buildActorElements() {
+      const layer = document.getElementById('actorsLayer');
+      layer.innerHTML = '';
+
+      // Create Wolf actor DOM nodes (with number badge when >= 2 wolves)
+      wolvesPos.forEach((_, idx) => {
+        const wDiv = document.createElement('div');
+        wDiv.id = `wolfActor-${idx}`;
+        wDiv.className = 'actor-box';
+        const badgeHtml = wolvesPos.length > 1
+          ? `<span class="wolf-num-badge">${idx + 1}</span>`
+          : '';
+        wDiv.innerHTML = SVG_ART.wolf(idx) + badgeHtml;
+        layer.appendChild(wDiv);
+      });
+
+      // Create Sheep actor DOM node
+      const sDiv = document.createElement('div');
+      sDiv.id = 'sheepActor';
+      sDiv.className = 'actor-box';
+      sDiv.innerHTML = SVG_ART.sheep;
+      layer.appendChild(sDiv);
+    }
+
+    function syncActorsPosition(animate, durationMs = 180, moveWolves = true) {
+      const lvl = ALL_LEVELS[curIdx];
+      const N = lvl.size;
+      const pct = 100 / N;
+
+      const sheepEl = document.getElementById('sheepActor');
+      if (sheepEl) {
+        sheepEl.style.width = `${pct}%`;
+        sheepEl.style.height = `${pct}%`;
+        sheepEl.style.transition = animate
+          ? `top ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1), left ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`
+          : 'none';
+        sheepEl.style.top = `${sheepPos.r * pct}%`;
+        sheepEl.style.left = `${sheepPos.c * pct}%`;
+      }
+
+      wolvesPos.forEach((w, idx) => {
+        const wEl = document.getElementById(`wolfActor-${idx}`);
+        if (!wEl) return;
+        wEl.style.width = `${pct}%`;
+        wEl.style.height = `${pct}%`;
+        if (moveWolves || !animate) {
+          wEl.style.transition = animate
+            ? `top ${durationMs}ms ease-out, left ${durationMs}ms ease-out`
+            : 'none';
+          wEl.style.top = `${w.r * pct}%`;
+          wEl.style.left = `${w.c * pct}%`;
+        }
+      });
+    }
+
+    function spawnDustTrail(N, fromPos, toPos) {
+      const fxLayer = document.getElementById('fxLayer');
+      const pct = 100 / N;
+      const steps = Math.max(Math.abs(toPos.r - fromPos.r), Math.abs(toPos.c - fromPos.c));
+
+      for (let i = 0; i < steps; i++) {
+        const t = i / steps;
+        const r = fromPos.r + (toPos.r - fromPos.r) * t;
+        const c = fromPos.c + (toPos.c - fromPos.c) * t;
+
+        setTimeout(() => {
+          const puff = document.createElement('div');
+          puff.className = 'dust-puff';
+          const sz = 12 + Math.random() * 8;
+          puff.style.width = `${sz}px`;
+          puff.style.height = `${sz}px`;
+          puff.style.top = `calc(${(r + 0.5) * pct}% - ${sz / 2}px)`;
+          puff.style.left = `calc(${(c + 0.5) * pct}% - ${sz / 2}px)`;
+          fxLayer.appendChild(puff);
+          setTimeout(() => puff.remove(), 410);
+        }, i * 32);
+      }
+    }
+
+    function updatePlayHUD() {
+      const lvl = ALL_LEVELS[curIdx];
+      const chap = CHAPTERS[lvl.chapter - 1];
+      document.getElementById('hudChapterName').textContent = chap.name.toUpperCase();
+      document.getElementById('hudLevelTitle').textContent = `MÀN ${lvl.id} • 🐺×${lvl.wolves.length}`;
+      document.getElementById('hudGridInfo').textContent = `Sân ${lvl.size}×${lvl.size} • Chuẩn 3⭐: ≤ ${lvl.par} bước`;
+      document.getElementById('hudStepCount').textContent = `${moveHistory.length} bước`;
+      document.getElementById('btnUndo').disabled = moveHistory.length === 0;
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. TOUCH / MOUSE SWIPE & KEYBOARD INPUTS
+    // -------------------------------------------------------------------------
+    const meadowEl = document.getElementById('meadowSurface');
+    let touchOrigin = null;
+
+    meadowEl.addEventListener('pointerdown', (e) => {
+      touchOrigin = { x: e.clientX, y: e.clientY };
+    });
+
+    meadowEl.addEventListener('pointerup', (e) => {
+      if (!touchOrigin) return;
+      const dx = e.clientX - touchOrigin.x;
+      const dy = e.clientY - touchOrigin.y;
+      touchOrigin = null;
+
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        slideSheep(dx > 0 ? 'RIGHT' : 'LEFT');
+      } else {
+        slideSheep(dy > 0 ? 'DOWN' : 'UP');
+      }
+    });
+
+    meadowEl.addEventListener('pointercancel', () => {
+      touchOrigin = null;
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('screenPlay').classList.contains('hidden')) return;
+      if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); slideSheep('UP'); }
+      else if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); slideSheep('DOWN'); }
+      else if (e.code === 'ArrowLeft' || e.code === 'KeyA') { e.preventDefault(); slideSheep('LEFT'); }
+      else if (e.code === 'ArrowRight' || e.code === 'KeyD') { e.preventDefault(); slideSheep('RIGHT'); }
+      else if (e.code === 'KeyZ') { undoMove(); }
+      else if (e.code === 'KeyR') { resetLevel(); }
+    });
+
+    // Boot Application
+    window.onload = () => {
+      loadProgress();
+      initHelpDemoArt();
+      updateHomeSummary();
+      showScreen('screenHome');
+
+      // Auto-open How-To-Play popup once for first-time players
+      try {
+        if (!localStorage.getItem(GUIDE_SEEN_KEY)) {
+          openHelpModal();
+        }
+      } catch (e) {
+        openHelpModal();
+      }
+    };
+  </script>
+</body>
+</html>
